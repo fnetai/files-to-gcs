@@ -4,16 +4,24 @@ import listFiles from "@flownet/lib-list-files";
 import path from "path";
 import mime from "mime-types";
 
-export default async (params) => {
+export default async ({
+    projectId,
+    keyFilename,
+    bucketName,
+    dir,
+    pattern,
+    destDir,
+    dryRun,
+    headers,
+}) => {
 
-    const projectId = params?.projectId;
     if (!projectId) throw new Error('projectId is required.');
 
-    const keyFilename = params?.keyFilename;
     if (!keyFilename) throw new Error('keyFilename is required.');
 
-    const bucketName = params?.bucketName;
     if (!bucketName) throw new Error('bucketName is required.');
+
+    if (!pattern) throw new Error('pattern is required.');
 
     const storage = new Storage({
         projectId,
@@ -22,16 +30,12 @@ export default async (params) => {
 
     const bucket = storage.bucket(bucketName);
 
-
     // source files
-    const dir = params?.dir || process.cwd();
+    dir = dir || process.cwd();
 
-    const pattern = params?.pattern;
-    if (!pattern) throw new Error('pattern is required.');
+    const files = await listFiles({ pattern, dir, nodir: true });
 
-    const { result: files } = await listFiles({ pattern, dir, nodir: true });
-
-    const destDir = params?.destDir || "/";
+    destDir = destDir || "/";
 
     for await (const file of files) {
 
@@ -43,14 +47,14 @@ export default async (params) => {
             contentType: mime.contentType(path.extname(file)) || 'application/octet-stream'
         }
 
-        const dryRun = params?.dryRun === true;
+        dryRun = dryRun === true;
 
         if (!dryRun) {
             await bucket.upload(srcFile, {
                 destination: destFile,
                 gzip: true,
                 metadata,
-                headers: params?.headers
+                headers: headers
             });
         }
 
