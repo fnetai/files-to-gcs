@@ -12,7 +12,7 @@ export default async ({
     pattern,
     destDir,
     dryRun,
-    headers,
+    headers
 }) => {
 
     if (!projectId) throw new Error('projectId is required.');
@@ -37,10 +37,14 @@ export default async ({
 
     destDir = destDir || "/";
 
+    const uploadedFiles = [];
+
     for await (const file of files) {
 
         const srcFile = path.resolve(dir, file);
         const destFile = path.join(destDir, file);
+
+        uploadedFiles.push[{ from: srcFile, to: destFile }];
 
         const metadata = {
             "surrogate-key": "gcs",
@@ -60,10 +64,8 @@ export default async ({
 
         console.log(srcFile, "-->", destFile);
     }
-
+    
     return {
-        projectId,
-        bucketName,
-        destDir
+        files: uploadedFiles
     };
 }
