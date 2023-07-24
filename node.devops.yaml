@@ -7,4 +7,13 @@ targets:
           name: flownet-upload-files-to-gcs
           enabled: true
         name: "@flownet/lib-upload-files-to-gcs"
-        version: 0.1.7
+        version: 0.1.8
+  - name: gitlab
+    enabled: true
+    deploy:
+      params:
+        name: lib-upload-files-to-gcs
+        branch: staging
+    build:
+      id: 60b381e5-763e-432d-a5af-58ba7ecc86b0
+      ts: 1690234173588
