@@ -1,7 +1,7 @@
 import { Storage } from '@google-cloud/storage';
 
 import listFiles from "@flownet/lib-list-files";
-import path from "path";
+import path from "node:path";
 import mime from "mime-types";
 
 export default async ({
@@ -10,9 +10,9 @@ export default async ({
     bucketName,
     dir,
     pattern,
-    destDir,
-    dryRun,
-    headers
+    destDir="/",
+    dryRun=false,
+    headers={}
 }) => {
 
     if (!projectId) throw new Error('projectId is required.');
@@ -44,7 +44,7 @@ export default async ({
         const srcFile = path.resolve(dir, file);
         const destFile = path.join(destDir, file);
 
-        uploadedFiles.push[{ from: srcFile, to: destFile }];
+        uploadedFiles.push({ from: srcFile, to: destFile });
 
         const metadata = {
             "surrogate-key": "gcs",
@@ -62,7 +62,7 @@ export default async ({
             });
         }
 
-        console.log(srcFile, "-->", destFile);
+        // console.log(srcFile, "-->", destFile);
     }
     
     return {

@@ -7,4 +7,4 @@ targets:
           name: flownet-upload-files-to-gcs
           enabled: true
         name: "@flownet/lib-upload-files-to-gcs"
-        version: 0.1.5
+        version: 0.1.7
