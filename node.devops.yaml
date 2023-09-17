@@ -7,7 +7,7 @@ targets:
           name: fnet-upload-files-to-gcs
           enabled: true
         name: "@flownet/lib-upload-files-to-gcs"
-        version: 0.1.9
+        version: 0.1.10
   - name: gitlab
     enabled: true
     deploy:
@@ -15,5 +15,5 @@ targets:
         name: lib-upload-files-to-gcs
         branch: staging
     build:
-      id: 322bab73-54b7-464f-ae1d-c782cd553f76
-      ts: 1692968185945
+      id: 97857eba-0c34-4e60-a053-7800fd3ba95e
+      ts: 1693517141738
