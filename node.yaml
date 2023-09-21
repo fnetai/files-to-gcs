@@ -1,13 +1,9 @@
 name: lib-upload-files-to-gcs
 bundleName: FLOWNET_UPLOAD_FILES_TO_GCS
-form: false
-dependencies:
-  - package: "@google-cloud/storage"
-    version: ^6
-  - package: "@flownet/lib-list-files"
-    version: ^0.1
-  - package: mime-types
-    version: ^2
+features:
+  json: true
+  rollup_output:    
+    iife: false
 inputs:
   - name: projectId
     type: string
