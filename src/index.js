@@ -46,8 +46,8 @@ export default async ({
         const srcFile = path.resolve(dir, file);
         const destFile = path.join(destDir, file);
 
-        let defaultUrl = `https://${bucketName}.storage.googleapis.com${destFile}`;
-        if (domain) defaultUrl = `https://${domain}${destFile}`;
+        let defaultUrl = `https://${bucketName}.storage.googleapis.com/${destFile}`;
+        if (domain) defaultUrl = `https://${domain}/${destFile}`;
 
         const uploadedFile = { from: srcFile, to: destFile, url: defaultUrl };
         uploadedFiles.push(uploadedFile);

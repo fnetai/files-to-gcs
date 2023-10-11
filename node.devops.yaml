@@ -4,4 +4,4 @@ targets:
     params:
       bin: fnet-upload-files-to-gcs
       name: "@flownet/lib-upload-files-to-gcs"
-      version: 0.2.1
+      version: 0.2.2
