@@ -1,22 +1,7 @@
 targets:
   - name: npm
     enabled: true
-    deploy:
-      params:
-        bin:
-          name: fnet-upload-files-to-gcs
-          enabled: true
-        name: "@flownet/lib-upload-files-to-gcs"
-        version: 0.1.12
-    build:
-      id: eINiTUVfItLos9fc66qEFuNJ
-      ts: 1696559062403
-  - name: gitlab
-    enabled: true
-    deploy:
-      params:
-        name: lib-upload-files-to-gcs
-        branch: staging
-    build:
-      id: eINiTUVfItLos9fc66qEFuNJ
-      ts: 1696559069141
+    params:
+      bin: fnet-upload-files-to-gcs
+      name: "@flownet/lib-upload-files-to-gcs"
+      version: 0.2.1

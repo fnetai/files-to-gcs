@@ -10,9 +10,11 @@ export default async ({
     bucketName,
     dir,
     pattern,
-    destDir="/",
-    dryRun=false,
-    headers={}
+    destDir = "/",
+    dryRun = false,
+    headers = {},
+    domain,
+    verbose = false
 }) => {
 
     if (!projectId) throw new Error('projectId is required.');
@@ -44,7 +46,11 @@ export default async ({
         const srcFile = path.resolve(dir, file);
         const destFile = path.join(destDir, file);
 
-        uploadedFiles.push({ from: srcFile, to: destFile });
+        let defaultUrl = `https://${bucketName}.storage.googleapis.com${destFile}`;
+        if (domain) defaultUrl = `https://${domain}${destFile}`;
+
+        const uploadedFile = { from: srcFile, to: destFile, url: defaultUrl };
+        uploadedFiles.push(uploadedFile);
 
         const metadata = {
             "surrogate-key": "gcs",
@@ -62,9 +68,9 @@ export default async ({
             });
         }
 
-        // console.log(srcFile, "-->", destFile);
+        if (verbose) console.log(uploadedFile);
     }
-    
+
     return {
         files: uploadedFiles
     };

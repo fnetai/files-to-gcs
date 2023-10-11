@@ -1,8 +1,8 @@
 name: lib-upload-files-to-gcs
-bundleName: FLOWNET_UPLOAD_FILES_TO_GCS
 features:
   json: true
-  rollup_output:    
+  s::rollup.iife: false
+  rollup:
     iife: false
 inputs:
   - name: projectId
@@ -36,3 +36,9 @@ inputs:
   - name: headers
     describe: Headers to be sent with the file
     default: {}
+  - name: domain
+    describe: Domain to be used for visiting the file
+  - name: verbose
+    type: boolean
+    describe: If true, will print out the file names
+    default: false
