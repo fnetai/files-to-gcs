@@ -34,8 +34,8 @@ inputs:
     type: boolean
     describe: If true, no files will be uploaded
     default: false
-  - name: headers
-    describe: Headers to be sent with the file
+  - name: metadata
+    describe: Metadata to be used for uploading files
     default: {}
   - name: domain
     describe: Domain to be used for visiting the file

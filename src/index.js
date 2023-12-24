@@ -12,7 +12,7 @@ export default async ({
     pattern,
     destDir = "/",
     dryRun = false,
-    headers = {},
+    metadata = {},
     domain,
     verbose = false
 }) => {
@@ -24,7 +24,7 @@ export default async ({
     if (!bucketName) throw new Error('bucketName is required.');
 
     if (!pattern) throw new Error('pattern is required.');
-
+    
     const storage = new Storage({
         projectId,
         keyFilename
@@ -52,9 +52,10 @@ export default async ({
         const uploadedFile = { from: srcFile, to: destFile, url: defaultUrl };
         uploadedFiles.push(uploadedFile);
 
-        const metadata = {
+        const metadataFinal = {
             "surrogate-key": "gcs",
-            contentType: mime.contentType(path.extname(file)) || 'application/octet-stream'
+            contentType: mime.contentType(path.extname(file)) || 'application/octet-stream',
+            ...metadata
         }
 
         dryRun = dryRun === true;
@@ -63,8 +64,7 @@ export default async ({
             await bucket.upload(srcFile, {
                 destination: destFile,
                 gzip: true,
-                metadata,
-                headers: headers
+                metadata:metadataFinal,
             });
         }
 
