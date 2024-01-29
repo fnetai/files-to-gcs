@@ -1,6 +1,6 @@
 name: files-to-gcs
 npm::name: "@fnet/files-to-gcs"
-s::repo.url: https://gitlab.com/fnetai/files-to-gcs.git
+s::repo.url: git+https://gitlab.com/fnetai/files-to-gcs.git
 
 features:
   json: true

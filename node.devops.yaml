@@ -4,10 +4,10 @@ targets:
     params:
       bin: fnet-upload-files-to-gcs
       name: "@flownet/lib-upload-files-to-gcs"
-      version: 0.3.3
+      version: 0.3.6
   - name: npm
     enabled: true
     params:
       bin: fnet-files-to-gcs
-      name: "@flownet/files-to-gcs"
-      version: 0.3.3
+      name: "@fnet/files-to-gcs"
+      version: 0.3.6
