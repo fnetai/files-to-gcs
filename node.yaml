@@ -1,7 +1,9 @@
-name: lib-upload-files-to-gcs
+name: files-to-gcs
+npm::name: "@fnet/files-to-gcs"
+s::repo.url: https://gitlab.com/fnetai/files-to-gcs.git
+
 features:
   json: true
-  s::rollup.iife: false
   app: false
   rollup:
     iife: false
