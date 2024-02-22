@@ -1,6 +1,6 @@
 import { Storage } from '@google-cloud/storage';
 
-import listFiles from "@flownet/lib-list-files";
+import listFiles from "@fnet/list-files";
 import path from "node:path";
 import mime from "mime-types";
 
