@@ -1,48 +1,12 @@
 name: files-to-gcs
+
 npm::name: "@fnet/files-to-gcs"
+npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
 s::repo.url: git+https://gitlab.com/fnetai/files-to-gcs.git
+
+input: g::file://fnet/input.yaml
 
 features:
   json: true
   app: false
-  rollup:
-    iife: false
-    
-inputs:
-  - name: projectId
-    type: string
-    required: true
-    describe: Project ID in Google Cloud
-  - name: keyFilename
-    type: string
-    required: true
-    describe: Path to the key file
-  - name: bucketName
-    type: string
-    required: true
-    describe: Bucket name
-  - name: dir
-    type: string
-    required: true
-    describe: Directory to upload files from
-  - name: pattern
-    type: string
-    required: true
-    describe: Pattern to match files
-  - name: destDir
-    type: string
-    describe: Destination directory
-    default: "/"
-  - name: dryRun
-    type: boolean
-    describe: If true, no files will be uploaded
-    default: false
-  - name: metadata
-    describe: Metadata to be used for uploading files
-    default: {}
-  - name: domain
-    describe: Domain to be used for visiting the file
-  - name: verbose
-    type: boolean
-    describe: If true, will print out the file names
-    default: false
+  iife: false

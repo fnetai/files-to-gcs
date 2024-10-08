@@ -1,0 +1,40 @@
+type: object
+properties:
+  projectId:
+    type: string
+    description: Project ID for Google Cloud
+  keyFilename:
+    type: string
+    description: Path to the service account key file
+  bucketName:
+    type: string
+    description: Name of the Google Cloud Storage bucket
+  dir:
+    type: string
+    description: Directory to search for files to upload
+  pattern:
+    type: string
+    description: Glob pattern to match files
+  destDir:
+    type: string
+    description: Destination directory in the bucket
+    default: "/"
+  dryRun:
+    type: boolean
+    description: If true, simulates the upload process without executing
+    default: false
+  metadata:
+    type: object
+    description: Additional metadata to set for each file
+  domain:
+    type: string
+    description: Domain to use instead of the default Google Cloud Storage domain
+  verbose:
+    type: boolean
+    description: If true, logs details of uploaded files
+    default: false
+required:
+  - projectId
+  - keyFilename
+  - bucketName
+  - pattern

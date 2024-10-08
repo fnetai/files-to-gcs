@@ -1,17 +1,20 @@
 # @fnet/files-to-gcs
 
-The @fnet/files-to-gcs project is fundamentally a **file uploader**. This utility primarily works by moving files from a local system directly onto Google's Cloud Storage platform. The code can not only organize and manage file uploads, but it also provides configurable options that cater to different use-cases. 
+@fnet/files-to-gcs is a straightforward utility designed to facilitate the uploading of files from a specified directory to a Google Cloud Storage bucket. It offers an efficient way to transfer files, making it suitable for users needing to manage files in cloud storage environments.
 
-## Core Functionality
+## How It Works
 
-The main functionality of this application revolves around the handling and manipulation of **file uploads**. The upload process starts by browsing and selecting files from the local file system, after which they can be set for transfer to Google Cloud Storage according to specific criteria and preferences set by the user.
+The utility connects to a Google Cloud Storage bucket using your specified project credentials. It takes a pattern to match files within a directory, and uploads these files to a destination directory in the specified GCS bucket. You have the option to perform a dry run to preview the files and their destinations without actually uploading them.
 
-In terms of versatile utilisation, the program allows for an optional **dry-run** mode, which essentially means that files are prepared for upload but are not actually transmitted to Google Cloud Storage. This feature is essentially used for testing and validation purposes. The results obtained in the dry-run mode can be verified, and only when they meet satisfaction, actual file uploading can be conducted. This provides users the convenience of ensuring everything is correct before committing to the upload, and it also avoids unnecessary data transfer.
+## Key Features
 
-Another crucial attribute of this piece of software is its ability to generate and assign URLs to uploaded files. It provides two types of URLs. By default, the URLs assigned to each file are hosted directly by Google Cloud Storage. However, users also have the option to assign custom domain names to these URLs if need be. 
+- Upload files from a local directory to a Google Cloud Storage bucket.
+- Specify a pattern to filter which files to upload.
+- Customize the destination directory within the GCS bucket.
+- Option for a dry run to see what would be uploaded without making changes.
+- Set custom metadata for uploaded files.
+- Verbose mode to log the details of each file upload.
 
-The code also assigns **metadata** to uploaded files, such as the file's content type. Furthermore, it provides the ability for users to pass custom metadata during the file upload process. This metadata then gets attached to files and can be accessed later for reference or management purposes.
+## Conclusion
 
-Lastly, a **verbose** option is available in the software, which when set to true, logs details about each file upload operation. This helps users track file uploads and verify whether each file has been successfully uploaded.
-
-In summary, @fnet/files-to-gcs is a useful utility for users who need to transfer files from a local system onto Google Cloud Storage. The code's added functionality helps users adjust settings to meet their needs, makes sure the upload process is smooth, ensures that the files are organized and manageable, and guarantees that users have control over the upload right down to the file metadata.
+This utility is a useful tool for users needing to transfer files from their local directories to Google Cloud Storage. Its simplicity and support for dry runs help ensure that users can confidently manage their file uploads without unintended changes.

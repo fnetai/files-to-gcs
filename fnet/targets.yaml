@@ -1,0 +1,7 @@
+npm:
+  type: npm
+  enabled: true
+  version: 0.3.8
+  params:
+    bin: fnet-files-to-gcs
+    name: "@fnet/files-to-gcs"
