@@ -1,7 +1,6 @@
 name: files-to-gcs
 
-npm::name: "@fnet/files-to-gcs"
-npm::author: "Gultekin Boyraz <gultekinboyraz@gmail.com>"
+ai::name: "@fnet/files-to-gcs"
 s::repo.url: git+https://gitlab.com/fnetai/files-to-gcs.git
 
 input: g::file://fnet/input.yaml
