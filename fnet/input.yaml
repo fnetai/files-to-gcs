@@ -13,8 +13,14 @@ properties:
     type: string
     description: Directory to search for files to upload
   pattern:
-    type: string
-    description: Glob pattern to match files
+    oneOf:
+      - type: string
+        description: Single glob pattern to match files
+      - type: array
+        items:
+          type: string
+        description: Array of glob patterns to match files
+    description: Glob pattern(s) to match files
   destDir:
     type: string
     description: Destination directory in the bucket
