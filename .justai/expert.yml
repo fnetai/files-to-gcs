@@ -1,0 +1,16 @@
+# What this repo tells the Flownet expert about itself.
+#
+# Everything under .justai/ is synced by fnetai/expert-sync into the `flownet` dataset (the
+# action's default, so no `dataset:` line). .justai/expert/reference/files-to-gcs.md is the
+# reference: what the node is for, its input/output contract, where the Flownet CLI composes
+# it (deploy/gcs), and how to build, test, and run it.
+#
+# Sources synced with it:
+#
+#   src/     the node (index.js)
+#   fnet/    its input schema and how-to
+sources:
+  - dir: src
+    patterns: ["*"]
+  - dir: fnet
+    patterns: ["input.yaml", "how-to.md"]

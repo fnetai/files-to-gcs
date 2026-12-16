@@ -1,7 +1,7 @@
 name: files-to-gcs
 
 ai::name: "@fnet/files-to-gcs"
-s::repo.url: git+https://gitlab.com/fnetai/files-to-gcs.git
+s::repo.url: https://github.com/fnetai/files-to-gcs.git
 
 input: g::file://fnet/input.yaml
 
