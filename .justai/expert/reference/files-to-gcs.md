@@ -82,7 +82,7 @@ Returns `{ files }`, where each item in `files` is:
 ## Build, test, and run
 
 ```bash
-# Build ESM/CJS library and CLI (dist/cli/esm) into .workspace/dist/
+# Build ESM/CJS library and CLI (dist/cli/esm) into .workspace/bun/dist/
 fnode build
 
 # Run unit tests (required-input validation and dryRun without contacting GCS)
