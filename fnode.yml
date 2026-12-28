@@ -5,7 +5,12 @@ s::repo.url: https://github.com/fnetai/files-to-gcs.git
 
 input: g::file://fnet/input.yaml
 
+dependencies:
+  - package: "@google-cloud/storage"
+    version: "^7.15"
+
 features:
   json: true
   app: false
   iife: false
+  cjs: true
